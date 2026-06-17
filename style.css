@@ -9,6 +9,11 @@
   --primary2:#25b47d;
   --shadow:0 18px 55px rgba(0,0,0,.38);
   --font:ui-rounded, system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+  --shell-gap:10px;
+  --shell-pad-x:24px;
+  --shell-pad-top:18px;
+  --shell-pad-bottom:16px;
+  --footer-height:26px;
 }
 
 *{ box-sizing:border-box; }
@@ -20,6 +25,7 @@ body{
   color:var(--text);
   background:var(--bg);
   overflow:hidden;
+  min-height:100dvh;
 }
 
 button,input{ font:inherit; }
@@ -51,19 +57,26 @@ img{ display:block; max-width:100%; }
 .appShell{
   position:relative;
   z-index:1;
-  height:100%;
+  height:100dvh;
+  min-height:100dvh;
   display:grid;
-  grid-template-rows:1fr auto;
-  gap:10px;
-  padding:18px 24px 16px;
+  grid-template-rows:minmax(0, 1fr) var(--footer-height);
+  gap:var(--shell-gap);
+  padding:var(--shell-pad-top) var(--shell-pad-x) var(--shell-pad-bottom);
+  overflow:hidden;
 }
 
 .appMain{
   min-height:0;
   position:relative;
+  overflow:hidden;
 }
 
 .appFooter{
+  min-height:0;
+  height:var(--footer-height);
+  display:grid;
+  place-items:center;
   text-align:center;
   font-size:12px;
   color:var(--muted);
@@ -111,18 +124,19 @@ img{ display:block; max-width:100%; }
   width:100%;
   height:100%;
   display:grid;
-  grid-template-rows:auto 1fr auto;
-  gap:20px;
+  grid-template-rows:auto minmax(0, 1fr) auto;
+  gap:clamp(12px, 1.8vh, 20px);
   align-items:start;
-  padding-top:12px;
-  padding-bottom:24px;
+  padding-top:8px;
+  padding-bottom:12px;
   position:relative;
+  overflow:hidden;
 }
 
 .selectLogoWrap{
   position:relative;
   z-index:3;
-  width:min(627px, 46vw);
+  width:min(560px, 40vw);
   margin:0 auto;
   display:flex;
   justify-content:center;
@@ -143,8 +157,9 @@ img{ display:block; max-width:100%; }
   display:grid;
   grid-template-columns:repeat(4, minmax(0,1fr));
   align-items:end;
-  gap:28px;
+  gap:clamp(14px, 1.8vw, 28px);
   padding:0 14px;
+  overflow:hidden;
 }
 
 .pickTile{
@@ -174,7 +189,7 @@ img{ display:block; max-width:100%; }
 
 .tileFrame{
   width:100%;
-  height:clamp(250px, 38vh, 470px);
+  height:clamp(200px, 31vh, 360px);
   display:grid;
   place-items:end center;
   overflow:visible;
@@ -189,14 +204,14 @@ img{ display:block; max-width:100%; }
 
 .tileTag{
   min-width:170px;
-  padding:12px 26px;
+  padding:10px 22px;
   border-radius:12px;
   border:1px solid rgba(0,0,0,.14);
   background:rgba(255,255,255,.97);
   color:#1a2332;
   text-align:center;
   font-weight:1000;
-  font-size:30px;
+  font-size:clamp(24px, 2vw, 30px);
   letter-spacing:.03em;
   box-shadow:0 12px 28px rgba(0,0,0,.20);
   position:relative;
@@ -205,14 +220,14 @@ img{ display:block; max-width:100%; }
 
 .titlePrompt{
   width:100%;
-  padding:22px 24px;
+  padding:16px 20px;
   border-radius:22px;
   background:rgba(255,255,255,.96);
   color:#1a2332;
   text-align:center;
-  font-size:clamp(34px, 3.3vw, 62px);
+  font-size:clamp(28px, 2.8vw, 52px);
   font-weight:1000;
-  letter-spacing:.18em;
+  letter-spacing:.12em;
   box-shadow:0 16px 40px rgba(0,0,0,.20);
 }
 
@@ -753,7 +768,7 @@ img{ display:block; max-width:100%; }
 
 @media (max-width: 1400px){
   .titleScreen{
-    padding-top:10px;
+    padding-top:8px;
   }
 
   .selectLogoTop{
@@ -761,7 +776,7 @@ img{ display:block; max-width:100%; }
   }
 
   .tileFrame{
-    height:clamp(220px, 34vh, 390px);
+    height:clamp(190px, 29vh, 330px);
   }
 
   .tileTag{
@@ -769,7 +784,7 @@ img{ display:block; max-width:100%; }
   }
 
   .titlePrompt{
-    font-size:clamp(28px, 3vw, 48px);
+    font-size:clamp(24px, 2.6vw, 42px);
   }
 }
 
@@ -878,7 +893,9 @@ img{ display:block; max-width:100%; }
 
 @media (max-width: 640px){
   .appShell{
-    padding:12px;
+    --shell-pad-x:12px;
+    --shell-pad-top:12px;
+    --shell-pad-bottom:12px;
   }
 
   .titleScreen{
